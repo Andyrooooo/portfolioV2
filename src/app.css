@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f4f7fb;
+  background: #090d13;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(103, 232, 249, 0.12), transparent 28rem),
+    radial-gradient(circle at 82% 4%, rgba(167, 139, 250, 0.1), transparent 30rem),
+    linear-gradient(180deg, #090d13 0%, #0d111a 48%, #090d13 100%);
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+::selection {
+  color: #090d13;
+  background: #67e8f9;
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.18em] text-ocean/85;
+  }
+
+  .section-title {
+    @apply text-3xl font-semibold tracking-tight text-ink sm:text-4xl;
+  }
+
+  .section-copy {
+    @apply max-w-3xl text-base leading-7 text-muted sm:text-lg;
+  }
+
+  .tag {
+    @apply rounded-full border border-line bg-surface2/70 px-3 py-1 text-sm font-medium text-ink/90;
+  }
+}
