@@ -7,9 +7,9 @@
 
 <article class="flex h-full flex-col justify-between rounded-lg border border-line bg-surface/80 p-5 shadow-soft backdrop-blur transition hover:border-ocean/35 hover:bg-surface2/70">
   <div>
-    <div class="mb-5 aspect-[16/10] rounded-md border border-dashed border-line bg-[linear-gradient(135deg,rgba(103,232,249,0.1),rgba(167,139,250,0.08),rgba(17,24,39,0.9))] p-5">
+    <div class="mb-5 aspect-[16/10] rounded-md border border-dashed border-line bg-[linear-gradient(135deg,rgba(103,232,249,0.1),rgba(167,139,250,0.08),rgba(17,24,39,0.9))]">
       <div class="flex h-full items-end text-sm font-medium text-muted">
-        Screenshot placeholder
+        <img src={project.thumbnail} alt={project.title} class="h-full w-full rounded-md object-cover" />
       </div>
     </div>
     <p class="text-sm font-semibold text-ocean">{project.role}</p>
