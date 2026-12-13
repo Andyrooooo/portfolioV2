@@ -355,7 +355,7 @@ export const projects: Project[] = [
     ],
 
     thumbnail: '/projects/uvu-capstone/uvu_thumbnail.png',
-    heroImage: '/projects/uvu-capstone/hero-placeholder.jpg',
+    heroImage: '/projects/uvu-capstone/uvu-hero.png',
 
     overview:
       'Placeholder overview explaining the purpose and scope of the UVU capstone project.',
