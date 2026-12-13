@@ -9,6 +9,7 @@ export type ProjectMedia = {
   title: string;
   description?: string;
   alt?: string;
+  placeholderAspectRatio?: string;
 };
 
 export type ProjectChallenge = {
@@ -358,96 +359,185 @@ export const projects: Project[] = [
     heroImage: '/projects/uvu-capstone/uvu-hero.png',
 
     overview:
-      'Placeholder overview explaining the purpose and scope of the UVU capstone project.',
+      "The Academic Scheduling Aid was a two-semester capstone for Utah Valley University's Digital Media department. We built a functional MVP that gave instructors and department schedulers one place to import, view, and manage course schedules during academic pre-scheduling.",
 
     context:
-      'Placeholder context explaining the academic setting, team structure, stakeholders, and project requirements.',
+      'I was the sole developer on a five-person team with two UX/UI designers and two project managers. We worked in sprints, using team meetings, faculty discussions, and progress reviews to refine the MVP scope.',
 
     problem:
-      'Placeholder explanation of the scheduling or coordination problem addressed by the project.',
+      'The existing pre-scheduling workflow was difficult to navigate and gave instructors limited ways to see how classes fit into a week. Some instructors relied on printed schedules to review course information.',
 
     solution:
-      'Placeholder explanation of the system that was designed and built.',
+      'We centralized course data in a weekly scheduler. Instructors and schedulers could build focused views by instructor, room, or course, then update entries or share a visual copy of the schedule.',
 
     responsibilities: [
-      'Placeholder responsibility',
-      'Placeholder responsibility',
-      'Placeholder responsibility'
+      'I selected the stack, designed the MongoDB data model, and built the SvelteKit frontend and backend.',
+      'I built the CSV import pipeline, adapted Event Calendar for academic meeting patterns, and implemented filtering and schedule management.',
+      'I worked with designers and faculty to evaluate feasibility, troubleshoot deployment and integration issues, and document the application for handoff.'
     ],
 
     discovery: [
-      'Placeholder research or discovery insight',
-      'Placeholder research or discovery insight'
+      'We interviewed stakeholders and studied how instructors reviewed existing schedules. Those findings shaped the personas, interface requirements, and MVP scope.',
+      'I evaluated calendar libraries and reviewed the department’s CSV format to see how course records could be represented in a weekly view.'
     ],
 
     designProcess: [
-      'Placeholder design process step',
-      'Placeholder UX or product decision'
+      'During the first semester, the design team developed wireframes and high-fidelity Figma prototypes while I researched calendar libraries, evaluated technical feasibility, and explored approaches to processing academic schedule data.',
+      'During the second semester, I focused on application development and integration while the team used faculty feedback, usability testing, and eye-tracking findings to refine the interface and scheduling workflows.'
     ],
 
     architecture: {
       summary:
-        'Placeholder explanation of the technical architecture used for the capstone project.',
+        'SvelteKit and TypeScript support both the interface and server routes, with MongoDB storing schedule events and semester metadata. A SvelteKit endpoint receives the selected CSV, parses course records, converts meeting patterns into calendar events, and saves the results. Svelte stores synchronize shared state and configure Event Calendar for the imported semester and year.',
 
       decisions: [
-        'Placeholder technical decision',
-        'Placeholder technical decision'
+        'I kept CSV parsing and data transformation on the server and used a shared calendar event format for imported and manually created entries.',
+        'I used semester metadata to configure a representative weekly view of academic course meeting patterns.',
+        'I consolidated backend processing into SvelteKit server routes and adopted MongoDB for persistent storage, reducing architectural complexity and eliminating reliance on project-local JSON files.'
       ],
 
       technologies: [
-        'Placeholder Technology',
-        'Placeholder Technology',
-        'Placeholder Technology'
+        'SvelteKit',
+        'TypeScript',
+        'MongoDB',
+        'Event Calendar'
       ]
     },
 
     keyFeatures: [
       {
-        title: 'Placeholder Feature One',
+        title: 'Filter-Driven Schedule Views',
         description:
-          'Placeholder explanation of a major capstone feature.'
+          'Searchable multi-select filters let users choose instructors, classrooms, and courses. The calendar starts empty and displays matching events once users apply their filters.'
       },
       {
-        title: 'Placeholder Feature Two',
+        title: 'CSV Import and Semester Setup',
         description:
-          'Placeholder explanation of another major capstone feature.'
+          'Users select a file in the department’s supported CSV format, receive upload feedback, and see confirmation when the import finishes. The imported semester and year configure the calendar.'
+      },
+      {
+        title: 'Manual Schedule Creation',
+        description:
+          'Users enter a class name, instructor, course identifier, classroom, semester, meeting days, start time, and duration. The app calculates the end time and creates calendar events for the selected days.'
+      },
+      {
+        title: 'Inline Schedule Editing',
+        description:
+          'Users can edit individual fields on event cards, confirm or cancel changes, and remove events from the schedule management view.'
+      },
+      {
+        title: 'JPEG Export and Printing',
+        description:
+          'Users can save the displayed calendar as a JPEG or print the visual schedule through the browser.'
       }
     ],
 
     challenges: [
       {
         challenge:
-          'Placeholder description of a major capstone challenge.',
+          'Representing academic meeting patterns in a date-based calendar.',
         solution:
-          'Placeholder explanation of how the team or developer solved it.'
+          'I converted patterns such as MWF and TR into individual events on the corresponding days of a representative week and used semester metadata to configure the calendar.'
+      },
+      {
+        challenge:
+          'Managing deployment and persistence as the architecture evolved.',
+        solution:
+          'I started with Node.js scripts that wrote JSON files, then tried separate processing services, API endpoints, and serverless approaches. After encountering cross-origin, synchronization, and filesystem persistence issues, I consolidated processing in SvelteKit server routes and moved persistent data to MongoDB.'
+      },
+      {
+        challenge:
+          'Normalizing course data from the department’s schedule CSV.',
+        solution:
+          'I built a parser around the stakeholder-provided schema to extract course details, interpret meeting days, calculate event times, and produce records the calendar could display.'
       }
     ],
 
     results: {
       summary:
-        'Placeholder summary of the project outcome, final presentation, or delivered functionality.'
+        'We successfully completed the defined MVP requirements and demonstrated the application during our final capstone presentation. Faculty feedback recognized our understanding of the scheduling problem, structured UX process, functional demonstration, and incorporation of eye-tracking research. The project was subsequently handed off to the next capstone team with its source code, Figma designs, database access, documentation, and supporting assets. Future development opportunities included expanded spreadsheet compatibility, integrated conflict detection, and further refinement of the scheduling interface.'
     },
 
     lessonsLearned: [
-      'Placeholder lesson learned during the capstone.',
-      'Placeholder lesson learned during the capstone.'
+      'Evaluating third-party libraries against real-world data structures and domain-specific requirements is essential to making informed technical decisions.',
+      'Application architecture should evolve alongside project requirements, particularly when deployment, persistence, and maintainability introduce new constraints.',
+      'Successful product development requires balancing technical feasibility, user experience, stakeholder expectations, and long-term maintainability.'
     ],
 
     media: [
       {
         type: 'image',
-        src: '/projects/uvu-capstone/dashboard-placeholder.jpg',
-        title: 'Placeholder Screen',
-        description:
-          'Placeholder description of a capstone application screen.',
-        alt: 'Placeholder UVU capstone application screen'
+        title: 'Main Scheduler',
+        description: 'Desktop scheduler showing the weekly calendar and its primary controls.'
+      },
+      {
+        type: 'image',
+        title: 'Scheduler with Filters Applied',
+        description: 'Selected instructor, classroom, and course filters alongside matching events in the weekly calendar.'
+      },
+      {
+        type: 'image',
+        title: 'Add Schedule Dialog',
+        description: 'Manual entry form showing course details, meeting days, start time, and duration.',
+        placeholderAspectRatio: '4 / 5'
+      },
+      {
+        type: 'image',
+        title: 'Edit Schedules Dialog',
+        description: 'Event cards with inline editing, confirmation, cancellation, and removal controls.',
+        placeholderAspectRatio: '4 / 3'
+      },
+      {
+        type: 'image',
+        title: 'CSV Import: Initial State',
+        description: 'Import dialog before a schedule file is selected.',
+        placeholderAspectRatio: '4 / 3'
+      },
+      {
+        type: 'image',
+        title: 'CSV Import: File Selected',
+        description: 'Import dialog showing the selected CSV filename and upload action.',
+        placeholderAspectRatio: '4 / 3'
+      },
+      {
+        type: 'image',
+        title: 'CSV Import: Completion',
+        description: 'Confirmation shown after the schedule is imported.',
+        placeholderAspectRatio: '4 / 3'
+      },
+      {
+        type: 'image',
+        title: 'Exported Weekly Schedule',
+        description: 'JPEG of the filtered weekly calendar showing the layout users can save.'
+      },
+      {
+        type: 'image',
+        title: 'Stakeholder Research',
+        description: 'Research summary capturing the department’s scheduling workflow, pain points, and requirements.',
+        placeholderAspectRatio: '4 / 3'
+      },
+      {
+        type: 'image',
+        title: 'Scheduling Persona',
+        description: 'Persona showing the goals and needs of an instructor or department scheduler.',
+        placeholderAspectRatio: '4 / 3'
+      },
+      {
+        type: 'image',
+        title: 'Scheduler Wireframes',
+        description: 'Early wireframes showing the layout of the calendar, filters, and scheduling controls.'
+      },
+      {
+        type: 'image',
+        title: 'High-Fidelity Figma Prototype',
+        description: 'Figma prototype showing the refined scheduler interface and key interactions.'
+      },
+      {
+        type: 'image',
+        title: 'Usability and Eye-Tracking Findings',
+        description: 'Usability study findings showing where users looked while navigating the scheduler.'
       }
-    ],
-
-    github: {
-      label: 'GitHub',
-      url: 'https://github.com/'
-    }
+    ]
   },
 
   {

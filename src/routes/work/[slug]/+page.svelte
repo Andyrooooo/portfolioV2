@@ -385,7 +385,10 @@
                 </video>
               {/if}
             {:else}
-              <div class="aspect-[16/10] rounded-md border border-dashed border-line bg-surface p-5">
+              <div
+                class="aspect-[16/10] rounded-md border border-dashed border-line bg-surface p-5"
+                style:aspect-ratio={media.placeholderAspectRatio}
+              >
                 <div class="flex h-full items-end text-sm font-medium text-muted">
                   {media.description ?? 'Project media placeholder'}
                 </div>
@@ -397,7 +400,7 @@
                 {media.title}
               </p>
 
-              {#if media.description}
+              {#if media.src && media.description}
                 <p class="mt-2 text-sm leading-6 text-muted">
                   {media.description}
                 </p>
