@@ -543,112 +543,159 @@ export const projects: Project[] = [
   {
     slug: 'desert-focus-productions',
     title: 'Desert Focus Productions',
-    subtitle: 'Placeholder subtitle describing the client website project.',
-    role: 'Placeholder role',
-    timeline: 'Placeholder timeline',
+    subtitle: 'A custom WordPress redesign integrating online booking, payments, and client inquiry workflows for a commercial media production company.',
+    role: 'Sole Designer & Full-Stack Developer',
+    timeline: 'Started November 2024',
 
     featured: true,
     featuredOrder: 3,
 
     techStack: [
-      'Placeholder Technology',
-      'Placeholder Technology',
-      'Placeholder Technology'
+      'WordPress',
+      'React',
+      'Tailwind CSS',
+      'PHP',
+      'MySQL',
+      'JavaScript',
+      'Node.js',
+      'Vite',
+      'Vercel',
+      'Google OAuth 2.0',
+      'Gmail API',
+      'Amelia',
+      'GitHub Pages',
+      'Figma'
     ],
 
     thumbnail: '/projects/desert-focus/thumbnail-placeholder.jpg',
     heroImage: '/projects/desert-focus/hero-placeholder.jpg',
 
     overview:
-      'Placeholder overview describing the Desert Focus Productions client project.',
+      "Desert Focus Productions provides commercial photography and video production services for small businesses and real estate professionals. As the sole designer and developer, I rebuilt the company's website using a custom WordPress theme, integrating online booking, payments, dynamic portfolio content, and custom email functionality.",
 
     context:
-      'Placeholder context explaining the client, business needs, project scope, and working relationship.',
+      "The engagement began with a request to add online payments. It expanded into a redesign of the site's navigation, service pages, portfolios, and inquiry workflows, with WordPress retained as the underlying platform.",
 
     problem:
-      'Placeholder explanation of the business or website problem the client needed solved.',
+      'The original website featured a dated visual design and grouped both customer segments under generalized service and portfolio pages. The company needed a modernized website that better represented its media production services, provided clearer navigation for each audience, and supported online booking and payments.',
 
     solution:
-      'Placeholder explanation of the website solution that was designed and implemented.',
+      'I built a responsive WordPress theme that routes small business visitors to relevant work and a consultation form, and real estate visitors to property media examples and online booking.',
 
     responsibilities: [
-      'Placeholder responsibility',
-      'Placeholder responsibility',
-      'Placeholder responsibility'
+      'I audited the original site, reorganized its navigation, and designed the replacement in Figma.',
+      'I built the custom theme and reusable React components, integrated booking, payment, and SEO plugins, and implemented database-backed blog and portfolio content.',
+      'I developed and deployed the consultation email API, maintained email delivery after launch, and documented how the client could update dynamic content.'
     ],
 
     discovery: [
-      'Placeholder client discovery insight',
-      'Placeholder content or UX research insight'
+      'I reviewed the existing page structure, service descriptions, portfolio, and contact flow as the scope expanded beyond payments.',
+      'I mapped what each audience needed to see before making an inquiry or booking, then used those paths to organize navigation and content.'
     ],
 
     designProcess: [
-      'Placeholder design decision',
-      'Placeholder development or usability decision'
+      'I prototyped the redesign in Figma, giving photography and video more space and using image cards to lead visitors into the relevant portfolio.',
+      'I replaced the standalone contact page with a reusable form available from the global navigation and adapted the layouts for desktop, tablet, and mobile.'
     ],
 
     architecture: {
       summary:
-        'Placeholder technical overview of how the Desert Focus Productions site was structured.',
+        "The website uses a custom WordPress theme combining PHP templates with React and Tailwind CSS, supported by Vite for frontend development. MySQL stores dynamic blog and portfolio records, while GitHub Pages hosts associated image assets. The Amelia booking and payment interface is embedded within a dedicated PHP page template using the plugin's shortcode.",
 
       decisions: [
-        'Placeholder technical decision',
-        'Placeholder technical decision'
+        'I implemented email processing through an independently hosted Node.js API on Vercel, separating custom email delivery logic from the WordPress theme. The endpoint processes HTTP POST requests and delivers formatted consultation submissions through the Gmail API using Google OAuth 2.0.',
+        'I integrated Amelia into a dedicated PHP page template to provide booking and payment functionality without developing a custom scheduling or payment processing system.',
+        'I implemented environment variable validation, HTTP method handling, CORS configuration, preflight request handling, and success and error responses to support communication between the website and the email API.'
       ],
 
       technologies: [
-        'Placeholder Technology',
-        'Placeholder Technology',
-        'Placeholder Technology'
+        'WordPress',
+        'React',
+        'MySQL',
+        'Node.js',
+        'Vercel',
+        'Gmail API'
       ]
     },
 
     keyFeatures: [
       {
-        title: 'Placeholder Feature One',
+        title: 'Audience-Specific Navigation and Portfolios',
         description:
-          'Placeholder explanation of an important website feature.'
+          'Small business and real estate visitors have dedicated service and portfolio pages, allowing prospective clients to explore photography and video content relevant to their needs.'
       },
       {
-        title: 'Placeholder Feature Two',
+        title: 'Online Booking and Payments',
         description:
-          'Placeholder explanation of another important website feature.'
+          'Real estate customers can schedule services and make payments online through Amelia, integrated into the custom WordPress theme.'
+      },
+      {
+        title: 'Small Business Consultations',
+        description:
+          'The consultation form collects contact and business details, services of interest, project goals, budget, and additional notes. The custom Node.js email API delivers structured submissions to the business owner.'
+      },
+      {
+        title: 'Global Contact Component',
+        description:
+          'A reusable contact form accessible through the global navigation allows visitors to submit general inquiries without navigating to a separate contact page.'
+      },
+      {
+        title: 'Dynamic Blog and Portfolio Content',
+        description:
+          'Blog and portfolio records are stored in MySQL, with associated image assets hosted through GitHub Pages. Content can be updated independently of the theme layout through the documented database workflow.'
+      },
+      {
+        title: 'Interactive Homepage',
+        description:
+          "The homepage incorporates a carousel of image cards with category overlays that direct visitors to the corresponding portfolio pages. Service information and testimonials provide additional context about the company's offerings."
       }
     ],
 
     challenges: [
       {
         challenge:
-          'Placeholder description of a client, design, or development challenge.',
+          'Integrating a JavaScript frontend with WordPress templates and plugins.',
         solution:
-          'Placeholder explanation of how the challenge was resolved.'
+          'I initially explored Svelte and Tailwind CSS. When scaffolding and configuration stalled, I switched to React and worked through the theme integration so I could implement the Figma designs alongside the PHP templates and plugins.'
+      },
+      {
+        challenge:
+          'Restoring email delivery after post-launch OAuth authentication failures.',
+        solution:
+          "The original Vercel endpoint sent messages through Nodemailer with Google OAuth. I kept the Vercel endpoint and frontend request flow and replaced the delivery code with Google's API client. Sending directly through the Gmail API with OAuth credentials restored delivery."
+      },
+      {
+        challenge:
+          'Handing over dynamic content within the available project time.',
+        solution:
+          'I documented how to add, update, and remove blog and portfolio entries through the database workflow. Content updates still required technical steps, making a dedicated admin interface a candidate for future work.'
       }
     ],
 
     results: {
       summary:
-        'Placeholder summary of the delivered website and any measurable or qualitative impact.'
+        'The project resulted in a complete redesign and deployment of a publicly accessible WordPress website. The redesigned platform introduced dedicated service and portfolio experiences for two customer segments, integrated online booking and payments, custom consultation and contact workflows, and database-driven blog and portfolio content. Following deployment, I maintained the custom email integration and restored its functionality after authentication issues disrupted email delivery.'
     },
 
     lessonsLearned: [
-      'Placeholder lesson learned from client work.',
-      'Placeholder lesson learned from building the website.'
+      'I learned to evaluate frontend tools against the platform they need to run on and use existing plugins for workflows such as booking and payments.',
+      "Maintaining the site after launch taught me to isolate faults in external services and preserve working integrations during repairs. The content handoff also showed me how early decisions about editing workflows affect a client's ability to maintain the site."
     ],
 
     media: [
       {
         type: 'image',
         src: '/projects/desert-focus/home-placeholder.jpg',
-        title: 'Placeholder Screen',
+        title: 'Production Homepage',
         description:
-          'Placeholder description of the Desert Focus Productions website.',
-        alt: 'Placeholder Desert Focus Productions website screen'
+          'Implemented homepage showing the category carousel and entry points to the service and portfolio pages.',
+        alt: 'Desert Focus Productions production homepage'
       }
     ],
 
     live: {
       label: 'Live Site',
-      url: 'https://example.com'
+      url: 'https://desertfocusproductions.com/'
     }
   },
 
@@ -764,102 +811,139 @@ export const projects: Project[] = [
 
   {
     slug: 'gbcs-group',
-    title: 'GBCS Group',
-    subtitle: 'Placeholder subtitle describing the professional development work.',
-    role: 'Placeholder role',
-    timeline: 'Placeholder timeline',
-
+    title: 'GBCS Group — Proposal Workflow System',
+    subtitle:
+      'Frontend development of an internal proposal management platform designed to support collaborative workflows, task coordination, and progress tracking.',
+    role: 'Frontend Developer Intern',
+    timeline: 'March 2024 – June 2024',
     featured: false,
-
     techStack: [
-      'Placeholder Technology',
-      'Placeholder Technology',
-      'Placeholder Technology'
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Tailwind CSS',
+      'REST APIs',
+      'Postman'
     ],
-
     thumbnail: '/projects/gbcs/thumbnail-placeholder.jpg',
     heroImage: '/projects/gbcs/hero-placeholder.jpg',
-
     overview:
-      'Placeholder overview describing the work completed at GBCS Group.',
-
+      'During my internship with GBCS Group, I contributed to the frontend development of an internal proposal management platform designed to support collaborative proposal preparation and workflow coordination. The application provided interfaces for reviewing proposal information, tracking completion progress, managing question assignments, and coordinating responsibilities across team members. My work focused on transforming static interface designs into functional, data-driven components connected to existing backend services. This involved developing interactive dashboards, implementing workflow management interfaces, integrating REST APIs, and creating reusable frontend components within a collaborative development environment.',
     context:
-      'Placeholder context explaining the internship, team structure, business environment, and project scope.',
-
+      'GBCS Group operates within the fleet advisory and technology space. As a frontend developer intern, I worked remotely alongside a team of frontend developers, backend developers, and other project contributors to develop an internal software platform. Development involved interpreting existing interface designs, technical documentation, and backend API structures while collaborating with team members to clarify requirements and implement functionality. The team used GitHub-based development workflows, peer code reviews, regular progress meetings, and shared task tracking to coordinate development. Due to confidentiality agreements, proprietary source code, internal documentation, and original application interfaces are not publicly available. This case study focuses on my individual contributions, technical challenges, and development experience without disclosing confidential implementation details.',
     problem:
-      'Placeholder explanation of the technical or business problem involved in the work.',
-
+      'The proposal management platform required functional interfaces capable of organizing proposal information, tracking completion progress, and supporting collaboration between individuals responsible for preparing and reviewing proposal responses. Existing static interface designs needed to be translated into interactive components that accurately represented backend data and supported changing workflow states. This required interpreting complex business requirements, understanding relationships between proposal information and individual assignments, and ensuring that frontend behavior remained consistent with the available backend services.',
     solution:
-      'Placeholder explanation of your contribution and the resulting solution.',
-
+      'I contributed to the development of interactive proposal dashboards and workflow management interfaces using React and TypeScript. These interfaces integrated REST API data to display proposal metadata, completion progress, statuses, assignments, deadlines, and other relevant workflow information. Expandable components and editable modal interfaces were implemented to support detailed proposal interactions while maintaining an organized dashboard experience. I also developed a reusable authentication and access-error component to provide consistent feedback when users encountered authorization-related issues. Throughout development, I collaborated with frontend and backend developers to clarify requirements, troubleshoot integration issues, and maintain consistency between interface behavior and backend responses.',
     responsibilities: [
-      'Placeholder responsibility',
-      'Placeholder responsibility',
-      'Placeholder responsibility'
+      'Develop interactive proposal dashboards and workflow management interfaces using React, TypeScript, and Tailwind CSS.',
+      'Integrate existing REST APIs to retrieve and display proposal information, progress indicators, assignments, and workflow states.',
+      'Implement reusable frontend components, expandable interfaces, and editable modal interactions.',
+      'Validate API responses and troubleshoot authentication and integration issues using Postman.',
+      'Interpret technical documentation, Figma designs, and API structures to translate business requirements into functional application behavior.',
+      'Participate in GitHub development workflows, pull requests, peer code reviews, and iterative development practices.',
+      'Support team coordination through progress tracking, technical discussions, and regular development meetings.'
     ],
-
     discovery: [
-      'Placeholder discovery or requirements item'
+      'Reviewed existing technical documentation, interface designs, and API structures to understand proposal management requirements and the relationships between different workflow elements.',
+      'Collaborated with frontend and backend developers to clarify incomplete requirements, identify expected application behavior, and determine how existing backend services could support the intended interfaces.',
+      'Examined API responses using Postman to understand available data structures, authentication requirements, and integration behavior before implementing frontend functionality.'
     ],
-
     designProcess: [
-      'Placeholder engineering or collaboration process item'
+      'Translated existing Figma designs and static interface prototypes into functional React components connected to backend data.',
+      'Refined component behavior to accommodate dynamic proposal information, expandable content, editable workflow states, and user interactions.',
+      'Incorporated feedback from peer code reviews and cross-functional discussions to improve component consistency, maintainability, and alignment with project requirements.'
     ],
-
     architecture: {
       summary:
-        'Placeholder description of the technical environment or codebase involved.',
-
+        'The application used a component-based React frontend that communicated with existing backend services through REST APIs. My contributions focused on the presentation and interaction layers, including proposal dashboards, workflow components, modal interfaces, and reusable error-handling functionality. Frontend components transformed API response data into structured visual representations of proposal information, progress, assignments, and workflow states. Component reuse and consistent interaction patterns helped support maintainability across the application.',
       decisions: [
-        'Placeholder technical decision',
-        'Placeholder technical decision'
+        'Organized complex proposal information into reusable frontend components to separate presentation responsibilities and support maintainability.',
+        'Used expandable interfaces and modal interactions to provide access to detailed workflow information without unnecessarily increasing dashboard complexity.',
+        'Integrated existing authenticated REST APIs to connect frontend interactions with backend-managed proposal information and workflow states.',
+        'Developed a reusable authentication and access-error component to provide consistent feedback across multiple areas of the application.'
       ],
-
       technologies: [
-        'Placeholder Technology',
-        'Placeholder Technology'
+        'React',
+        'TypeScript',
+        'Tailwind CSS',
+        'REST APIs'
       ]
     },
-
     keyFeatures: [
       {
-        title: 'Placeholder Contribution One',
+        title: 'Interactive Proposal Dashboard',
         description:
-          'Placeholder explanation of an important development contribution.'
+          'Developed dynamic proposal dashboard components that displayed proposal metadata, completion progress, workflow statuses, timestamps, and available actions. Expandable interfaces allowed users to access additional proposal information while maintaining an organized overview of ongoing work.'
       },
       {
-        title: 'Placeholder Contribution Two',
+        title: 'Proposal Workflow & Assignment Management',
         description:
-          'Placeholder explanation of another development contribution.'
+          'Implemented interfaces for reviewing proposal questions, displaying assigned team members, tracking deadlines, and managing workflow states. Editable modal interactions supported changes to proposal-related information and individual responsibilities within the collaborative preparation process.'
+      },
+      {
+        title: 'Reusable Authentication & Access Error Handling',
+        description:
+          'Developed a reusable frontend component for displaying authentication and access-related errors. The component provided a consistent approach to communicating authorization issues and was adopted by other frontend developers for use within the application.'
       }
     ],
-
     challenges: [
       {
         challenge:
-          'Placeholder description of a professional development challenge.',
+          'Interpreting complex and sometimes incomplete business requirements across extensive technical documentation, existing interface designs, and backend API structures.',
         solution:
-          'Placeholder explanation of how you approached and resolved it.'
+          'Reviewed available documentation and designs alongside actual API responses to establish the intended relationships between proposal information, assignments, and workflow states. Collaborated with frontend and backend developers to clarify uncertainties and translate requirements into functional interface behavior.'
+      },
+      {
+        challenge:
+          'Connecting static interface designs to dynamic backend data while maintaining consistent presentation and interaction behavior across different proposal and workflow states.',
+        solution:
+          'Developed reusable React components that could accommodate changing API data, expandable content, progress indicators, and editable workflow information. Used Postman to validate API responses and troubleshoot integration issues, helping distinguish frontend implementation problems from backend data or authentication issues.'
+      },
+      {
+        challenge: 'Maintaining consistent development progress within a distributed team working across interconnected frontend and backend responsibilities.',
+        solution:
+          'Participated in regular development meetings, peer code reviews, and shared task tracking to communicate progress and identify dependencies. Took initiative in coordinating discussions, assisting teammates, and clarifying implementation requirements when additional collaboration was needed.'
       }
     ],
-
     results: {
       summary:
-        'Placeholder summary of the outcome or impact of your contribution.'
+        'The internship resulted in functional frontend contributions to the internal proposal management platform, including interactive dashboards, proposal workflow interfaces, editable modal components, and reusable error-handling functionality. The reusable authentication and access-error component was adopted by other frontend developers, demonstrating the value of creating components that could support functionality beyond an individual development assignment. The experience also strengthened my ability to contribute within an established development team, integrate with existing backend services, interpret complex requirements, and deliver frontend functionality through collaborative development practices.',
+      metrics: [
+        {
+          label: 'Dashboard Development',
+          value: 'Data-Driven',
+          description: 'Transformed static interface designs into interactive proposal dashboards connected to existing REST API data.'
+        },
+        {
+          label: 'Component Reusability',
+          value: 'Team Adoption',
+          description: 'Developed a reusable authentication and access-error component adopted by other frontend developers.'
+        },
+        {
+          label: 'Development Environment',
+          value: 'Collaborative',
+          description: 'Contributed within a cross-functional development team using GitHub workflows, peer code reviews, and iterative development practices.'
+        }
+      ]
     },
-
     lessonsLearned: [
-      'Placeholder professional lesson learned.',
-      'Placeholder engineering lesson learned.'
+      'Developing within an existing software platform strengthened my understanding of how frontend components must accommodate established API contracts, data structures, and business requirements rather than being designed in isolation.',
+      'Working with complex and evolving requirements taught me the importance of validating assumptions through technical documentation, API testing, and direct communication with other developers before implementing functionality.',
+      'Building reusable components reinforced the value of considering maintainability and shared development needs beyond the immediate requirements of an individual feature.',
+      'Collaborating within a distributed development team improved my ability to communicate technical progress, incorporate code-review feedback, coordinate dependencies, and contribute to a shared codebase.'
     ],
-
     media: [
+      {
+        type: 'diagram',
+        title: 'Conceptual Architecture',
+        description: 'Non-confidential diagram showing proposal workflow components and their connection to existing REST APIs.'
+      },
       {
         type: 'image',
         src: '/projects/gbcs/placeholder.jpg',
         title: 'Placeholder Visual',
-        description:
-          'Placeholder for approved or sanitized imagery related to the GBCS Group work.',
+        description: 'Placeholder for approved or sanitized imagery related to the GBCS Group work.',
         alt: 'Placeholder GBCS Group project visual'
       }
     ]
