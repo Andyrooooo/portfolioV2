@@ -702,94 +702,184 @@ export const projects: Project[] = [
   {
     slug: 'next-play-nation',
     title: 'Next Play Nation',
-    subtitle: 'Placeholder subtitle describing the Next Play Nation project.',
-    role: 'Placeholder role',
-    timeline: 'Placeholder timeline',
+    subtitle:
+      'A custom WordPress website integrating React, PHP, and MySQL to support athletic programs, dynamic event discovery, and community engagement.',
+    role: 'Web Developer Intern',
+    timeline: 'February 2025 – July 2025',
 
     featured: false,
 
     techStack: [
-      'Placeholder Technology',
-      'Placeholder Technology',
-      'Placeholder Technology'
+      'WordPress',
+      'PHP',
+      'React',
+      'JavaScript',
+      'Tailwind CSS',
+      'Vite',
+      'MySQL',
+      'AJAX'
     ],
 
     thumbnail: '/projects/next-play-nation/thumbnail-placeholder.jpg',
     heroImage: '/projects/next-play-nation/hero-placeholder.jpg',
 
     overview:
-      'Placeholder overview explaining the Next Play Nation project and your contribution.',
+      'Next Play Nation is a nonprofit sports organization focused on athletic development, mentorship, and community engagement. The organization needed a centralized digital platform to showcase its sports programs, promote events, provide educational resources, and connect athletes with opportunities. As the Web Developer Intern, I was responsible for translating stakeholder requirements into a responsive website, beginning with discovery and information architecture and progressing through high-fidelity design, frontend development, and backend integration. The final implementation combined a custom WordPress theme with React components, Tailwind CSS, and database-driven functionality.',
 
     context:
-      'Placeholder context explaining the organization, internship, team, or product environment.',
+      'The project initially began in February 2025 with an anticipated release timeline of approximately one year. The original implementation strategy involved building the website within WordPress using Elementor. During the internship, organizational priorities shifted as leadership established new partnerships and sought to provide investors and prospective partners with greater visibility into the organization\'s programs and initiatives. Near the end of May, the stakeholder established a firm July 30 delivery deadline. At the time, I was working approximately 20 hours per week on the internship and was still completing the high-fidelity designs. I completed the designs approximately two weeks before the deadline and transitioned directly into development. To accommodate the shortened implementation window, I moved away from Elementor and adopted a custom WordPress theme architecture that provided greater development flexibility and control.',
 
     problem:
-      'Placeholder explanation of the primary problem or business need addressed.',
+      'The organization needed to communicate a broad range of programs, services, and community initiatives through a single cohesive website. The platform needed to accommodate athletes exploring sports programs and training opportunities, families researching events, sponsors and donors interested in supporting the organization, and volunteers looking for ways to participate. The primary challenge was organizing these different content types and audience needs into an accessible, responsive experience while supporting dynamic content and future organizational growth.',
 
     solution:
-      'Placeholder explanation of the work completed and how it addressed the problem.',
+      'I designed and developed an eight-page website organized around the organization\'s primary programs, resources, events, and community initiatives. The implementation used a custom WordPress theme with React-powered page sections, responsive Tailwind CSS layouts, and PHP-based AJAX handlers connected to MySQL. This approach supported modular frontend development, interactive event browsing, database-backed content retrieval, and contact form processing while retaining WordPress as the underlying website and content-management environment.',
 
     responsibilities: [
-      'Placeholder responsibility',
-      'Placeholder responsibility',
-      'Placeholder responsibility'
+      'Conducted stakeholder discovery and documented project requirements.',
+      'Established the website\'s information architecture and sitemap.',
+      'Designed responsive, high-fidelity prototypes in Figma.',
+      'Developed a custom WordPress theme integrating React, PHP, Tailwind CSS, and Vite.',
+      'Structured MySQL content tables and implemented custom AJAX handlers.',
+      'Developed interactive event filtering and dynamic content rendering functionality.',
+      'Implemented contact form processing, database persistence, and email notifications.',
+      'Adapted the development strategy to accommodate changing stakeholder requirements and an accelerated deadline.',
+      'Documented local development setup, WordPress theme installation, page configuration, and database requirements.'
     ],
 
     discovery: [
-      'Placeholder research or discovery item'
+      'The project began with stakeholder discovery to establish organizational goals, identify the website\'s primary audiences, and determine the content and functionality required to support the organization\'s initiatives.',
+      'I documented these findings in a discovery summary and created a sitemap that established the website\'s information architecture.',
+      'The resulting structure consisted of eight primary pages including Home, About, Programs & Sports, Events & Workshops, Get Involved, Resources for Athletes, Media, and Contact.',
+      'Each page was organized into dedicated content sections based on its purpose and audience needs.',
+      'Planning also considered future event registration, payment functionality, sponsorship opportunities, and additional athletic programs. These considerations informed the website structure without requiring every planned feature to be implemented during the internship.'
     ],
 
     designProcess: [
-      'Placeholder product or frontend decision',
-      'Placeholder collaboration or development decision'
+      'Created high-fidelity Figma prototypes for the website\'s eight primary pages, establishing the visual direction and content hierarchy before development.',
+      'Designed mobile and desktop layouts using consistent typography, spacing, reusable cards, and content presentation patterns.',
+      'Adapted navigation, component positioning, and interaction patterns to accommodate different screen sizes.',
+      'Used the completed prototypes as the implementation reference during the accelerated development phase.'
     ],
 
     architecture: {
       summary:
-        'Placeholder technical explanation of the Next Play Nation implementation.',
+        'The website combined a custom WordPress theme with a modular React frontend. PHP handled page templates, backend communication, and database operations, while React managed interactive interfaces and dynamic content presentation.',
 
       decisions: [
-        'Placeholder technical decision',
-        'Placeholder technical decision'
+        'WordPress provided the underlying website environment, with custom PHP templates responsible for page structure, theme configuration, and backend functionality.',
+        'Page-level React components composed independently maintained section components, separating page organization from individual interface behavior.',
+        'Tailwind CSS provided consistent styling and breakpoint-specific layouts, while React handled interactive behavior and state management.',
+        'PHP conditionally loaded assets from the Vite development server or enqueued compiled JavaScript and CSS using the production build manifest.',
+        'Custom WordPress AJAX handlers accessed dedicated MySQL tables through WordPress\'s $wpdb interface. The handlers were registered for authenticated and unauthenticated visitors, returning JSON responses that React consumed through the Fetch API.',
+        'The events table included id, event_type, sport_type, title, tip_off, closed_reg, time, location, location_two, image_path, summary, and details. This structure supported event categorization, scheduling information, location details, imagery, summaries, and longer-form event descriptions.',
+        'The resources table included id, header_image, title, quick_desc, description, pdf, content_image, link_title, and link. This allowed resources to contain introductory imagery, short descriptions, longer content, downloadable PDFs, supporting images, and external links.',
+        'The contact messages table included id, name, email, phone, subject, message, and created_at. This provided persistent storage for contact form submissions.'
       ],
 
       technologies: [
-        'Placeholder Technology',
-        'Placeholder Technology',
-        'Placeholder Technology'
+        'WordPress',
+        'PHP',
+        'React',
+        'JavaScript',
+        'Tailwind CSS',
+        'Vite',
+        'MySQL',
+        'AJAX'
       ]
     },
 
     keyFeatures: [
       {
-        title: 'Placeholder Feature One',
+        title: 'Modular React Component Architecture',
         description:
-          'Placeholder explanation of a key contribution or feature.'
+          'Organized the frontend into page-level components composed of independently maintained section components. This supported reusable interface patterns, consistent page composition, and faster layout adjustments during the shortened implementation timeline.'
       },
       {
-        title: 'Placeholder Feature Two',
+        title: 'Dynamic Events & Workshops System',
         description:
-          'Placeholder explanation of another key contribution or feature.'
+          'Developed a database-driven event browsing interface with combined date-range, event type, and sport type filtering. React maintained the original dataset and filtered results separately, allowing users to refine results without additional database requests. The interface included dynamically generated filter options, filter clearing, loading indicators, empty-result handling, and responsive event detail views. Desktop layouts used a two-column browsing experience, while mobile and tablet layouts presented event details through a slide-up panel.'
+      },
+      {
+        title: 'Database-Driven Content Retrieval',
+        description:
+          'Implemented 14 custom WordPress AJAX retrieval handlers connecting React components to dedicated MySQL tables. These handlers supported events, educational resources, leadership profiles, sponsors, testimonials, galleries, league updates, and other organizational content. Separating content storage from presentation allowed database records to be rendered dynamically without hardcoding each entry into frontend components.'
+      },
+      {
+        title: 'Contact Form & Email Integration',
+        description:
+          'Developed a React contact form that submitted data asynchronously to a custom PHP AJAX handler. The backend verified a WordPress nonce, sanitized and validated incoming data, and attempted database persistence and email notification as separate operations. The frontend provided required-field feedback, phone number formatting, loading indicators, a disabled submission button to reduce repeated submissions, success and error messages, network error handling, and form reset following a successful response.'
+      },
+      {
+        title: 'Responsive Navigation & Interactive Components',
+        description:
+          'Implemented responsive navigation, smooth scrolling between sports sections, and device-specific interaction patterns using React state, component references, event handling, and Tailwind CSS.'
+      },
+      {
+        title: 'Custom Content Rendering Utility',
+        description:
+          'Developed a reusable React utility that interpreted predefined formatting markers within database-backed text. The utility supported line-break normalization, bold text, conditional section borders, embedded images, and horizontally scrollable image carousels. This allowed richer content to remain stored in text-based database fields while keeping rendering logic separate from the underlying data.'
       }
     ],
 
     challenges: [
       {
         challenge:
-          'Placeholder description of a development or team challenge.',
+          'The accelerated July 30 deadline significantly reduced the available implementation time while the website designs were still being completed. The original Elementor-based approach introduced customization restrictions and additional development friction, particularly within the limitations of its free version.',
         solution:
-          'Placeholder explanation of how it was handled.'
+          'I transitioned to a custom WordPress theme using React and Tailwind CSS, providing direct control over page composition, responsive layouts, and interactive functionality. This approach better aligned with my existing development experience and allowed me to move from the completed designs into implementation without relying on Elementor\'s available widgets and layout controls.'
+      },
+      {
+        challenge:
+          'The website required interactive React components while retaining WordPress and PHP as the underlying website environment. This required coordinating frontend asset loading, PHP page templates, component rendering, and communication with WordPress backend functionality.',
+        solution:
+          'I integrated React into the custom theme and configured Vite to support development and production asset loading. PHP handled the theme templates and asset configuration, while React handled page composition and interactive frontend behavior. Custom WordPress AJAX handlers provided the communication layer between the frontend and database-backed content.'
+      },
+      {
+        challenge:
+          'Event descriptions and other long-form content required more flexible presentation than displaying plain database text. The content needed to support formatting, section separation, and embedded imagery without hardcoding each individual record into React components.',
+        solution:
+          'I developed a reusable content formatting utility that interpreted predefined text markers and converted them into React elements. The utility supported formatted text, conditional section borders, embedded images, and image carousels while allowing the underlying content to remain stored as text.'
+      },
+      {
+        challenge:
+          'The contact form required multiple operations to work together, including frontend validation, asynchronous submission, server-side validation, database persistence, and email notification. The interface also needed to provide appropriate feedback when individual operations succeeded or failed.',
+        solution:
+          'I implemented a React submission workflow connected to a custom WordPress AJAX handler. The backend validated and sanitized incoming data, attempted database persistence and email sending separately, and returned a structured response reflecting the operation outcomes. React used the response to update submission feedback and reset the form when appropriate.'
       }
     ],
 
     results: {
       summary:
-        'Placeholder summary of the work delivered or impact of the project.'
+        'The project progressed from stakeholder discovery and responsive interface design to the implementation of a custom, database-driven WordPress website. Despite a significantly shortened development timeline, I implemented the primary website pages, interactive event browsing, dynamic content retrieval, and contact submission functionality. Event registration and payment integration remained planned future features, intended to support athletic event registration and product purchases. Subsequent production adoption and organizational usage could not be verified.',
+      metrics: [
+        {
+          label: '',
+          value: 'Custom Theme Implementation',
+          description:
+            'Integrated React, PHP, Tailwind CSS, and Vite into a custom WordPress theme, providing greater control over frontend development and responsive presentation.'
+        },
+        {
+          label: '',
+          value: 'Database-Driven Functionality',
+          description:
+            'Connected React components to MySQL through custom WordPress AJAX handlers, supporting dynamic content retrieval, interactive event filtering, and contact submission processing.'
+        },
+        {
+          label: '',
+          value: 'Adaptation to Changing Requirements',
+          description:
+            'Transitioned from an Elementor-based implementation to a custom development workflow in response to a significantly shortened project timeline.'
+        }
+      ]
     },
 
     lessonsLearned: [
-      'Placeholder lesson learned during the project.',
-      'Placeholder lesson learned while working with the team.'
+      'Learned to evaluate development tools based on customization requirements and delivery constraints rather than relying on the initially selected platform.',
+      'Recognized the importance of establishing information architecture and reusable design patterns before implementation.',
+      'Gained practical experience integrating modern frontend technologies into an existing CMS environment.',
+      'Developed a stronger understanding of asynchronous communication, server-side validation, and independent backend operation failures.',
+      'Learned to prioritize essential functionality and adapt technical decisions when stakeholder expectations and project timelines changed.'
     ],
 
     media: [
@@ -801,12 +891,7 @@ export const projects: Project[] = [
           'Placeholder description of an approved Next Play Nation visual.',
         alt: 'Placeholder Next Play Nation project screen'
       }
-    ],
-
-    github: {
-      label: 'GitHub',
-      url: 'https://github.com/'
-    }
+    ]
   },
 
   {
