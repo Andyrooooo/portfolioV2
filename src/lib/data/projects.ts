@@ -567,8 +567,8 @@ export const projects: Project[] = [
       'Figma'
     ],
 
-    thumbnail: '/projects/desert-focus/thumbnail-placeholder.jpg',
-    heroImage: '/projects/desert-focus/hero-placeholder.jpg',
+    thumbnail: '/projects/desert-focus-productions/dfp-thumbnail-5.png',
+    heroImage: '/projects/desert-focus-productions/dfp-hero.png',
 
     overview:
       "Desert Focus Productions provides commercial photography and video production services for small businesses and real estate professionals. As the sole designer and developer, I rebuilt the company's website using a custom WordPress theme, integrating online booking, payments, dynamic portfolio content, and custom email functionality.",
