@@ -388,10 +388,10 @@ export const projects: Project[] = [
 
     architecture: {
       summary:
-        'SvelteKit and TypeScript support both the interface and server routes, with MongoDB storing schedule events and semester metadata. A SvelteKit endpoint receives the selected CSV, parses course records, converts meeting patterns into calendar events, and saves the results. Svelte stores synchronize shared state and configure Event Calendar for the imported semester and year.',
+        'SvelteKit and TypeScript power the frontend and server-side application, with MongoDB storing schedule events, semester metadata, and reference data. A SvelteKit endpoint receives uploaded CSV files, parses and transforms course records, expands meeting patterns into individual calendar events, and persists the results. Svelte writable stores distribute shared application data across frontend components, while the filter component supplies matching events to Event Calendar for weekly visualization.',
 
       decisions: [
-        'I kept CSV parsing and data transformation on the server and used a shared calendar event format for imported and manually created entries.',
+        'I kept CSV parsing and data transformation on the server and used a consistent set of core calendar event fields across imported and manually created schedules.',
         'I used semester metadata to configure a representative weekly view of academic course meeting patterns.',
         'I consolidated backend processing into SvelteKit server routes and adopted MongoDB for persistent storage, reducing architectural complexity and eliminating reliance on project-local JSON files.'
       ],
@@ -455,7 +455,7 @@ export const projects: Project[] = [
 
     results: {
       summary:
-        'We successfully completed the defined MVP requirements and demonstrated the application during our final capstone presentation. Faculty feedback recognized our understanding of the scheduling problem, structured UX process, functional demonstration, and incorporation of eye-tracking research. The project was subsequently handed off to the next capstone team with its source code, Figma designs, database access, documentation, and supporting assets. Future development opportunities included expanded spreadsheet compatibility, integrated conflict detection, and further refinement of the scheduling interface.'
+        'We successfully completed the defined MVP requirements and demonstrated the application during our final capstone presentation. Faculty feedback recognized our understanding of the scheduling problem, structured UX process, functional demonstration, and incorporation of eye-tracking research. The project was subsequently handed off to the next capstone team with its source code, Figma designs, database access, documentation, and supporting assets. Potential future enhancements included broader spreadsheet compatibility, optional schedule conflict detection, and further refinement of the scheduling interface.'
     },
 
     lessonsLearned: [
