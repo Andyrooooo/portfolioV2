@@ -46,7 +46,10 @@ export type Project = {
 
   // Hero / card presentation
   thumbnail?: string;
+  thumbnailAlt?: string;
+  thumbnailAspectRatio?: string;
   heroImage?: string;
+  heroImageAlt?: string;
 
   // Core case study
   overview: string;
@@ -59,7 +62,9 @@ export type Project = {
 
   // Product / design process
   discovery?: string[];
+  discoveryMedia?: ProjectMedia[];
   designProcess?: string[];
+  designProcessMedia?: ProjectMedia[];
 
   // Technical case study
   architecture?: {
@@ -356,7 +361,10 @@ export const projects: Project[] = [
     ],
 
     thumbnail: '/projects/uvu-capstone/uvu_thumbnail.png',
+    thumbnailAlt: 'Utah Valley University seal surrounded by green squares and red and green cross marks',
+    thumbnailAspectRatio: '16 / 9',
     heroImage: '/projects/uvu-capstone/uvu-hero.png',
+    heroImageAlt: 'Academic Scheduling Aid weekly calendar with color-coded course blocks, a filter panel, and the Add Schedules form',
 
     overview:
       "The Academic Scheduling Aid was a two-semester capstone for Utah Valley University's Digital Media department. We built a functional MVP that gave instructors and department schedulers one place to import, view, and manage course schedules during academic pre-scheduling.",
@@ -380,10 +388,46 @@ export const projects: Project[] = [
       'We interviewed stakeholders and studied how instructors reviewed existing schedules. Those findings shaped the personas, interface requirements, and MVP scope.',
       'I evaluated calendar libraries and reviewed the department’s CSV format to see how course records could be represented in a weekly view.'
     ],
+    discoveryMedia: [
+      {
+        type: 'image',
+        src: '/projects/uvu-capstone/project_visuals/uvu-visual-4.png',
+        title: 'Instructor Persona and Research Findings',
+        description:
+          'Instructor persona and research conclusions identifying scheduling pain points, user needs, and proposed interface improvements.',
+        alt: 'Research board pairing an instructor persona with scheduling pain points, user needs, and proposed interface improvements'
+      }
+    ],
 
     designProcess: [
       'During the first semester, the design team developed wireframes and high-fidelity Figma prototypes while I researched calendar libraries, evaluated technical feasibility, and explored approaches to processing academic schedule data.',
       'During the second semester, I focused on application development and integration while the team used faculty feedback, usability testing, and eye-tracking findings to refine the interface and scheduling workflows.'
+    ],
+    designProcessMedia: [
+      {
+        type: 'image',
+        src: '/projects/uvu-capstone/project_visuals/uvu-visual-3.png',
+        title: 'Requirements and Early Wireframes',
+        description:
+          "Early functional requirements and low-fidelity wireframes used to establish the scheduler's layout and core functionality.",
+        alt: 'Early requirements alongside low-fidelity wireframes for the weekly scheduler and its controls'
+      },
+      {
+        type: 'image',
+        src: '/projects/uvu-capstone/project_visuals/uvu-visual-2.png',
+        title: 'Annotated Interface Specifications',
+        description:
+          'Annotated interface specifications documenting the intended behavior of scheduling controls, filtering, and manual class creation.',
+        alt: 'Scheduler mockups with annotations explaining proposed filter controls and manual class creation'
+      },
+      {
+        type: 'image',
+        src: '/projects/uvu-capstone/project_visuals/uvu-visual-1.png',
+        title: 'High-Fidelity Interface Designs',
+        description:
+          'High-fidelity Figma designs exploring the weekly scheduler, filtering controls, and predefined and custom class scheduling workflows.',
+        alt: 'Figma screens showing a weekly course calendar, filters, and proposed flows for scheduling predefined and custom classes'
+      }
     ],
 
     architecture: {
@@ -401,7 +445,16 @@ export const projects: Project[] = [
         'TypeScript',
         'MongoDB',
         'Event Calendar'
-      ]
+      ],
+
+      diagram: {
+        type: 'diagram',
+        src: '/projects/uvu-capstone/project_visuals/uvu-visual-5.png',
+        title: 'System Architecture and Data Flow',
+        description:
+          'Three-layer architecture illustrating the SvelteKit frontend, server-side CSV processing and schedule management, MongoDB persistence, and application data flow.',
+        alt: 'Data flow diagram connecting the SvelteKit scheduler interface, server routes for CSV parsing and schedule management, and MongoDB schedule storage'
+      }
     },
 
     keyFeatures: [
@@ -462,81 +515,6 @@ export const projects: Project[] = [
       'Evaluating third-party libraries against real-world data structures and domain-specific requirements is essential to making informed technical decisions.',
       'Application architecture should evolve alongside project requirements, particularly when deployment, persistence, and maintainability introduce new constraints.',
       'Successful product development requires balancing technical feasibility, user experience, stakeholder expectations, and long-term maintainability.'
-    ],
-
-    media: [
-      {
-        type: 'image',
-        title: 'Main Scheduler',
-        description: 'Desktop scheduler showing the weekly calendar and its primary controls.'
-      },
-      {
-        type: 'image',
-        title: 'Scheduler with Filters Applied',
-        description: 'Selected instructor, classroom, and course filters alongside matching events in the weekly calendar.'
-      },
-      {
-        type: 'image',
-        title: 'Add Schedule Dialog',
-        description: 'Manual entry form showing course details, meeting days, start time, and duration.',
-        placeholderAspectRatio: '4 / 5'
-      },
-      {
-        type: 'image',
-        title: 'Edit Schedules Dialog',
-        description: 'Event cards with inline editing, confirmation, cancellation, and removal controls.',
-        placeholderAspectRatio: '4 / 3'
-      },
-      {
-        type: 'image',
-        title: 'CSV Import: Initial State',
-        description: 'Import dialog before a schedule file is selected.',
-        placeholderAspectRatio: '4 / 3'
-      },
-      {
-        type: 'image',
-        title: 'CSV Import: File Selected',
-        description: 'Import dialog showing the selected CSV filename and upload action.',
-        placeholderAspectRatio: '4 / 3'
-      },
-      {
-        type: 'image',
-        title: 'CSV Import: Completion',
-        description: 'Confirmation shown after the schedule is imported.',
-        placeholderAspectRatio: '4 / 3'
-      },
-      {
-        type: 'image',
-        title: 'Exported Weekly Schedule',
-        description: 'JPEG of the filtered weekly calendar showing the layout users can save.'
-      },
-      {
-        type: 'image',
-        title: 'Stakeholder Research',
-        description: 'Research summary capturing the department’s scheduling workflow, pain points, and requirements.',
-        placeholderAspectRatio: '4 / 3'
-      },
-      {
-        type: 'image',
-        title: 'Scheduling Persona',
-        description: 'Persona showing the goals and needs of an instructor or department scheduler.',
-        placeholderAspectRatio: '4 / 3'
-      },
-      {
-        type: 'image',
-        title: 'Scheduler Wireframes',
-        description: 'Early wireframes showing the layout of the calendar, filters, and scheduling controls.'
-      },
-      {
-        type: 'image',
-        title: 'High-Fidelity Figma Prototype',
-        description: 'Figma prototype showing the refined scheduler interface and key interactions.'
-      },
-      {
-        type: 'image',
-        title: 'Usability and Eye-Tracking Findings',
-        description: 'Usability study findings showing where users looked while navigating the scheduler.'
-      }
     ]
   },
 

@@ -1,5 +1,6 @@
 <script lang="ts">
   import ButtonLink from '$lib/components/ButtonLink.svelte';
+  import type { ProjectMedia } from '$lib/data/projects';
   import type { PageData } from './$types';
 
   export let data: PageData;
@@ -11,6 +12,27 @@
   <title>{project.title} | Andrew Kester</title>
   <meta name="description" content={project.subtitle} />
 </svelte:head>
+
+{#snippet sectionVisuals(visuals: ProjectMedia[] | undefined)}
+  {#each visuals ?? [] as visual}
+    {#if visual.src}
+      <figure class="mt-6 overflow-hidden rounded-lg border border-line bg-surface/80 p-4 shadow-soft">
+        <img
+          src={visual.src}
+          alt={visual.alt ?? visual.title}
+          class="h-auto w-full rounded-md"
+          loading="lazy"
+        />
+        <figcaption class="mt-4">
+          <p class="text-lg font-semibold text-ink">{visual.title}</p>
+          {#if visual.description}
+            <p class="mt-2 text-sm leading-6 text-muted">{visual.description}</p>
+          {/if}
+        </figcaption>
+      </figure>
+    {/if}
+  {/each}
+{/snippet}
 
 <article>
   <!-- Hero -->
@@ -85,7 +107,7 @@
       <div class="mt-12 overflow-hidden rounded-xl border border-line bg-surface/80 shadow-soft">
         <img
           src={project.heroImage}
-          alt={`${project.title} project preview`}
+          alt={project.heroImageAlt ?? `${project.title} project preview`}
           class="w-full object-cover"
         />
       </div>
@@ -186,6 +208,7 @@
                 </li>
               {/each}
             </ul>
+            {@render sectionVisuals(project.discoveryMedia)}
           </div>
         {/if}
 
@@ -201,6 +224,7 @@
                 </li>
               {/each}
             </ul>
+            {@render sectionVisuals(project.designProcessMedia)}
           </div>
         {/if}
 

@@ -7,9 +7,18 @@
 
 <article class="flex h-full flex-col justify-between rounded-lg border border-line bg-surface/80 p-5 shadow-soft backdrop-blur transition hover:border-ocean/35 hover:bg-surface2/70">
   <div>
-    <div class="mb-5 aspect-[16/10] rounded-md border border-dashed border-line bg-[linear-gradient(135deg,rgba(103,232,249,0.1),rgba(167,139,250,0.08),rgba(17,24,39,0.9))]">
+    <div
+      class="mb-5 aspect-[16/10] rounded-md border border-dashed border-line bg-[linear-gradient(135deg,rgba(103,232,249,0.1),rgba(167,139,250,0.08),rgba(17,24,39,0.9))]"
+      style:aspect-ratio={project.thumbnailAspectRatio}
+    >
       <div class="flex h-full items-end text-sm font-medium text-muted">
-        <img src={project.thumbnail} alt={project.title} class="h-full w-full rounded-md object-cover" />
+        <img
+          src={project.thumbnail}
+          alt={project.thumbnailAlt ?? project.title}
+          class="h-full w-full rounded-md"
+          class:object-contain={project.thumbnailAspectRatio}
+          class:object-cover={!project.thumbnailAspectRatio}
+        />
       </div>
     </div>
     <p class="text-sm font-semibold text-ocean">{project.role}</p>
