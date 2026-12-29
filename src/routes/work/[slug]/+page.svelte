@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExpandableImage from '$lib/components/ExpandableImage.svelte';
   import ButtonLink from '$lib/components/ButtonLink.svelte';
   import type { ProjectMedia } from '$lib/data/projects';
   import type { PageData } from './$types';
@@ -17,11 +18,12 @@
   {#each visuals ?? [] as visual}
     {#if visual.src}
       <figure class="mt-6 overflow-hidden rounded-lg border border-line bg-surface/80 p-4 shadow-soft">
-        <img
+        <ExpandableImage
+          gallery={visuals}
+          previewRatio={visual.previewRatio ?? '16 / 9'}
           src={visual.src}
           alt={visual.alt ?? visual.title}
-          class="h-auto w-full rounded-md"
-          loading="lazy"
+          imageClass="h-auto w-full rounded-md"
         />
         <figcaption class="mt-4">
           <p class="text-lg font-semibold text-ink">{visual.title}</p>
@@ -105,10 +107,12 @@
 
     {#if project.heroImage}
       <div class="mt-12 overflow-hidden rounded-xl border border-line bg-surface/80 shadow-soft">
-        <img
+        <ExpandableImage
+          loading="eager"
+          previewRatio="16 / 9"
           src={project.heroImage}
           alt={project.heroImageAlt ?? `${project.title} project preview`}
-          class="w-full object-cover"
+          imageClass="w-full object-cover"
         />
       </div>
     {/if}
@@ -270,10 +274,12 @@
 
       {#if project.architecture.diagram?.src}
         <figure class="mt-10 overflow-hidden rounded-lg border border-line bg-surface/80 p-4 shadow-soft">
-          <img
+          <ExpandableImage
             src={project.architecture.diagram.src}
+            fullSrc={project.architecture.diagram.fullSrc}
+            previewRatio={project.architecture.diagram.previewRatio}
             alt={project.architecture.diagram.alt ?? project.architecture.diagram.title}
-            class="w-full rounded-md"
+            imageClass="w-full rounded-md"
           />
 
           <figcaption class="mt-4">
@@ -311,10 +317,11 @@
               </p>
 
               {#if feature.media?.src}
-                <img
+                <ExpandableImage
                   src={feature.media.src}
+                  fullSrc={feature.media.fullSrc}
                   alt={feature.media.alt ?? feature.media.title}
-                  class="mt-6 w-full rounded-md border border-line"
+                  imageClass="mt-6 w-full rounded-md border border-line"
                 />
               {/if}
             </article>
@@ -394,10 +401,11 @@
 
             {#if media.src}
               {#if media.type === 'image' || media.type === 'diagram'}
-                <img
+                <ExpandableImage
+                  gallery={project.media}
                   src={media.src}
                   alt={media.alt ?? media.title}
-                  class="aspect-[16/10] w-full rounded-md object-cover"
+                  imageClass="aspect-[16/10] w-full rounded-md object-cover"
                 />
               {:else if media.type === 'video'}
                 <video

@@ -9,6 +9,8 @@ export type ProjectMedia = {
   title: string;
   description?: string;
   alt?: string;
+  fullSrc?: string;
+  previewRatio?: string;
   placeholderAspectRatio?: string;
 };
 
@@ -210,6 +212,7 @@ export const projects: Project[] = [
       diagram: {
         type: 'diagram',
         src: '/projects/elite-tee-times/ett-architecture.png',
+        previewRatio: '2 / 3',
         title: 'System Architecture',
         description:
           'High-level view of the mobile client, API, relational data layer, and watch-to-match workflow that form the core Elite Tee Times system.',
@@ -450,6 +453,7 @@ export const projects: Project[] = [
       diagram: {
         type: 'diagram',
         src: '/projects/uvu-capstone/project_visuals/uvu-visual-5.png',
+        previewRatio: '16 / 9',
         title: 'System Architecture and Data Flow',
         description:
           'Three-layer architecture illustrating the SvelteKit frontend, server-side CSV processing and schedule management, MongoDB persistence, and application data flow.',

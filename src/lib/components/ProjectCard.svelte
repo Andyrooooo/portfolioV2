@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExpandableImage from '$lib/components/ExpandableImage.svelte';
   import type { Project } from '$lib/data/projects';
   import ButtonLink from './ButtonLink.svelte';
 
@@ -12,12 +13,11 @@
       style:aspect-ratio={project.thumbnailAspectRatio}
     >
       <div class="flex h-full items-end text-sm font-medium text-muted">
-        <img
+        <ExpandableImage
+          fill
           src={project.thumbnail}
           alt={project.thumbnailAlt ?? project.title}
-          class="h-full w-full rounded-md"
-          class:object-contain={project.thumbnailAspectRatio}
-          class:object-cover={!project.thumbnailAspectRatio}
+          imageClass={`h-full w-full rounded-md ${project.thumbnailAspectRatio ? 'object-contain' : 'object-cover'}`}
         />
       </div>
     </div>

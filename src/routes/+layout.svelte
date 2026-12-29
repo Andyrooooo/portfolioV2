@@ -1,5 +1,13 @@
 <script lang="ts">
   import '../app.css';
+  import { setContext } from 'svelte';
+  import ImageLightbox from '$lib/components/ImageLightbox.svelte';
+  import { lightbox, type OpenLightbox } from '$lib/components/lightbox';
+  import { beforeNavigate } from '$app/navigation';
+
+  let viewer: ImageLightbox;
+  setContext<OpenLightbox>(lightbox, (...args) => viewer.open(...args));
+  beforeNavigate(() => viewer?.dismiss());
 
   const navItems = [
     { href: '/', label: 'Home' },
@@ -13,6 +21,8 @@
 <svelte:head>
   <title>Andrew Kester | Developer Portfolio</title>
 </svelte:head>
+
+<ImageLightbox bind:this={viewer} />
 
 <div class="min-h-screen text-ink">
   <header class="sticky top-0 z-20 border-b border-line bg-paper/82 backdrop-blur-xl">
